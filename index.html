@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated sunflowers in background */
+        .sunflower-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.4;
+            font-size: 400px;
+            line-height: 1;
+        }
+
+        .sunflower-bg.small {
+            width: 250px;
+            height: 250px;
+            font-size: 250px;
+        }
+
+        @media (max-width: 600px) {
+            .sunflower-bg {
+                width: 200px;
+                height: 200px;
+                font-size: 200px;
+            }
+            
+            .sunflower-bg.small {
+                width: 120px;
+                height: 120px;
+                font-size: 120px;
+            }
+            
+            /* Hide some sunflowers on mobile to reduce clutter */
+            .sunflower-bg:nth-child(n+9) {
+                display: none;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* Pop-up styles */
+        .popup {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @media (max-width: 600px) {
+            .popup {
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+            
+            .popup h2 {
+                font-size: 20px;
+            }
+            
+            .popup p {
+                font-size: 16px;
+            }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .popup h2 {
+            color: #FF6B9D;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .popup p {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .engagement-photo {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            button {
+                padding: 12px 20px;
+                font-size: 14px;
+                width: 100%;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, #C7C7C7 0%, #9E9E9E 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Large sunflower display */
+        .sunflower-result {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease-out;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .sunflower-large {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .sunflower-large {
+                width: 280px;
+                height: 280px;
+                margin: 10px;
+            }
+            
+            .sunflower-large .sunflower-center {
+                width: 140px !important;
+                height: 140px !important;
+            }
+            
+            .sunflower-large .petal {
+                width: 98px;
+                height: 49px;
+            }
+            
+            .sunflower-result {
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+        }
+
+        .sunflower-petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .petal {
+            position: absolute;
+            width: 140px;
+            height: 70px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sunflower-center {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            overflow: hidden;
+            border: 8px solid #8B4513;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .sunflower-center img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-text {
+            font-size: 28px;
+            color: #FF6B9D;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 600px) {
+            .result-text {
+                font-size: 20px;
+                padding: 0 10px;
+            }
+        }
+
+
+
+        .hidden {
+            display: none !important;
+        }
+
+        .show {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background sunflowers -->
+    <div class="sunflower-bg" style="top: 10%; left: 5%; animation-delay: 0s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 20%; left: 80%; animation-delay: 1s;">🌻</div>
+    <div class="sunflower-bg" style="top: 60%; left: 10%; animation-delay: 2s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 70%; left: 85%; animation-delay: 3s;">🌻</div>
+    <div class="sunflower-bg" style="top: 40%; left: 90%; animation-delay: 1.5s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 80%; left: 15%; animation-delay: 2.5s;">🌻</div>
+    <div class="sunflower-bg" style="top: 15%; left: 50%; animation-delay: 0.5s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 85%; left: 60%; animation-delay: 3.5s;">🌻</div>
+    <div class="sunflower-bg" style="top: 5%; left: 25%; animation-delay: 1.2s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 30%; left: 70%; animation-delay: 2.8s;">🌻</div>
+    <div class="sunflower-bg" style="top: 50%; left: 5%; animation-delay: 0.8s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 65%; left: 50%; animation-delay: 3.2s;">🌻</div>
+    <div class="sunflower-bg" style="top: 25%; left: 15%; animation-delay: 1.8s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 45%; left: 75%; animation-delay: 2.2s;">🌻</div>
+    <div class="sunflower-bg" style="top: 75%; left: 30%; animation-delay: 0.3s;">🌻</div>
+    <div class="sunflower-bg small" style="top: 90%; left: 45%; animation-delay: 3.8s;">🌻</div>
+
+    <div class="container">
+        <!-- First popup -->
+        <div id="popup1" class="popup">
+            <h2>happy valentine's day dhumsy</h2>
+            <p>do I need to ask you to be my valentine because remember we did a thing...???</p>
+            <img src="./likhit_engaged.jpeg" alt="Something went wrong, our engagement image should be here" class="engagement-photo">
+            <div class="button-container">
+                <button onclick="showYesFirstQuestion()">yes of course you need to ask dumbooooo</button>
+                <button onclick="showForeverValentine()">no ya, you are my forever valentine liksieeeeeee</button>
+            </div>
+        </div>
+
+        <!-- Second popup (if "yes, of course") -->
+        <div id="popup2" class="popup hidden">
+            <p style="font-size: 22px; color: #666;">i am a little hurt, but ok....</p>
+            <div class="sunflower-large" style="width: 250px; height: 250px; margin: 20px auto;">
+                <div class="sunflower-petals" id="petals2"></div>
+                <div class="sunflower-center" style="width: 130px; height: 130px;">
+                    <img src="./likhit_normal.jpeg" alt="Likhit">
+                </div>
+            </div>
+            <p style="font-size: 20px; margin-top: 20px;">will youuu beeeee myyyyy valentineeeeee dhumsyyyyyy? </p>
+            <div class="button-container" style="margin-top: 20px;">
+                <button onclick="showHappySunflower()">yes willl, yes i will, yes willll</button>
+                <button class="secondary" onclick="showSadSunflower()">nooooooo i am a mean fiance</button>
+            </div>
+        </div>
+
+        <!-- Third popup (if "no" from second question) -->
+        <div id="popup3" class="popup hidden">
+            <div class="sunflower-large" style="width: 250px; height: 250px; margin: 20px auto;">
+                <div class="sunflower-petals" id="petals3"></div>
+                <div class="sunflower-center" style="width: 130px; height: 130px;">
+                    <img src="./likhit_sad.jpeg" alt="Likhit Sad">
+                </div>
+            </div>
+            <p style="font-size: 20px; margin-top: 20px;">are you sure about this</p>
+            <div class="button-container" style="margin-top: 20px;">
+                <button onclick="keepAsking()">yessssssss</button>
+                <button onclick="showHappySunflower()">nooooo jk be my valentineeeeee</button>
+            </div>
+        </div>
+
+        <!-- Final happy result -->
+        <div id="result-happy" class="sunflower-result">
+            <div class="sunflower-large">
+                <div class="sunflower-petals" id="petalsHappy"></div>
+                <div class="sunflower-center">
+                    <img src="./likhit_happy.jpeg" alt="Likhit Happy">
+                </div>
+            </div>
+            <div class="result-text">i loveeee youuuu</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Image paths
+        const imagePaths = {
+            engaged: './likhit_engaged.jpeg',
+            happy: './likhit_happy.jpeg',
+            sad: './likhit_sad.jpeg',
+            normal: './likhit_normal.jpeg'
+        };
+
+        // Load images as base64
+        async function loadImage(path) {
+            try {
+                const response = await fetch(path);
+                const blob = await response.blob();
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            } catch (error) {
+                console.error('Error loading image:', error);
+                return '';
+            }
+        }
+
+        // Initialize images when page loads
+        window.addEventListener('DOMContentLoaded', async () => {
+            const engagedImg = document.querySelector('.engagement-photo');
+            const normalImg = document.querySelector('#popup2 .sunflower-center img');
+            const sadImg = document.querySelector('#popup3 .sunflower-center img');
+            const happyImg = document.querySelector('#result-happy .sunflower-center img');
+
+            const [engagedData, normalData, sadData, happyData] = await Promise.all([
+                loadImage(imagePaths.engaged),
+                loadImage(imagePaths.normal),
+                loadImage(imagePaths.sad),
+                loadImage(imagePaths.happy)
+            ]);
+
+            if (engagedData) engagedImg.src = engagedData;
+            if (normalData) normalImg.src = normalData;
+            if (sadData) sadImg.src = sadData;
+            if (happyData) happyImg.src = happyData;
+        });
+
+        // Create sunflower petals
+        function createPetals(containerId, count = 12) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const angle = (360 / count) * i;
+                petal.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-120px)`;
+                container.appendChild(petal);
+            }
+        }
+
+        createPetals('petals2', 12);
+        createPetals('petals3', 12);
+        createPetals('petalsHappy', 16);
+
+        function showYesFirstQuestion() {
+            document.getElementById('popup1').classList.add('hidden');
+            document.getElementById('popup2').classList.remove('hidden');
+        }
+
+        function showForeverValentine() {
+            document.getElementById('popup1').classList.add('hidden');
+            document.getElementById('result-happy').classList.add('show');
+        }
+
+        function showHappySunflower() {
+            document.getElementById('popup2').classList.add('hidden');
+            document.getElementById('popup3').classList.add('hidden');
+            document.getElementById('result-happy').classList.add('show');
+        }
+
+        function showSadSunflower() {
+            document.getElementById('popup2').classList.add('hidden');
+            document.getElementById('popup3').classList.remove('hidden');
+        }
+
+        let askCount = 0;
+        function keepAsking() {
+            askCount++;
+            // Keep looping - show the sad face again
+            const popup3 = document.getElementById('popup3');
+            popup3.classList.add('hidden');
+            
+            setTimeout(() => {
+                popup3.classList.remove('hidden');
+                // Change the text to be more persistent
+                const question = popup3.querySelector('p');
+                if (askCount === 1) {
+                    question.textContent = 'sure?';
+                } else if (askCount === 2) {
+                    question.textContent = 'surely sure?';
+                } else if (askCount === 3) {
+                    question.textContent = 'very surely sure?';
+                } else {
+                    question.textContent = 'i am not taking no for an answer from you';
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
